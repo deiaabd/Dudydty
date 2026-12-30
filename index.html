@@ -21,6 +21,7 @@
     @media(max-width:820px){.right{grid-template-columns:1fr 1fr;align-items:start}.pomodoro-card{grid-row:span 2}}
     @media(max-width:620px){.left,.right{display:contents}.dashboard{gap:14px}.pomodoro-card{order:1;grid-row:auto}.cards{order:2}.today{order:3}.balance-card{order:4;margin-bottom:4px}.pomo-dial{width:218px;height:218px}.dial-center{width:186px;height:186px}}
     .task{grid-template-columns:30px minmax(130px,1fr) 86px 30px}.task-details{min-width:0}.task-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.task-tag{font-size:9px;color:#8c91a1;background:#f5f6fa;border-radius:5px;padding:1px 6px}.category{max-width:86px;white-space:nowrap}.pomo-tools{display:flex;gap:6px}.pomo-settings{display:grid;place-items:center}.pomo-reset{width:32px;height:32px;border-radius:10px;background:#ffffff14;color:#dce3ff;font-size:16px}.balance-head-actions{display:flex;align-items:center;gap:7px}.share-stats{background:transparent;color:#7581c9;font-size:10px;padding:4px}.goal-line{display:flex;justify-content:space-between;font-size:9px;color:#9298a8;margin-top:12px}.goal-progress{height:5px;background:#eff1f7;border-radius:9px;margin-top:5px;overflow:hidden}.goal-progress i{display:block;height:100%;width:35%;border-radius:9px;background:linear-gradient(90deg,#687ce9,#9a7be7);transition:width .3s}.project-groups{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.project-chip{border:1px solid #edf0f7;background:#fff;border-radius:8px;padding:4px 8px;color:#8d93a3;font-size:9px}.project-chip.active{background:#f0f2ff;border-color:#e5e8ff;color:#6678d9}.select-inline{height:36px;border:1px solid #e6e9f1;border-radius:9px;background:white;padding:0 10px;color:#586078}.modal-hint{font-size:10px;color:#9ca2b1;margin:-5px 0 12px}.form-row input:focus,.form-row select:focus{border-color:#8797ed;box-shadow:0 0 0 3px #7185ed18}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings-grid .form-row{margin-bottom:4px}.settings-grid input,.settings-grid select{width:100%}.task-list:empty:after{content:'لا توجد مهام بعد — أضف مهمتك الأولى';padding:24px 8px;text-align:center;font-size:12px;color:#a1a6b5}.task.done .task-tag{opacity:.6}@media(max-width:620px){.task{grid-template-columns:26px minmax(0,1fr) 72px 20px}.task-name{font-size:12px}.task .category{padding:4px 6px;font-size:8px}.task-tag{font-size:8px}}
+    .nav-item{cursor:pointer;user-select:none}.nav-item:focus-visible,.project-chip:focus-visible,.stat:focus-visible{outline:3px solid #7185ed55;outline-offset:2px}.nav-view{display:none}.nav-view.active{display:block}.nav-view .view-panel{background:#fff;border:1px solid #edf0f7;border-radius:18px;padding:18px}.view-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.view-title h2{font-size:16px;margin:0}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calendar-grid span{height:64px;border-radius:12px;background:#f8f9fd;display:grid;place-items:center;font-size:12px;color:#71788a}.calendar-grid span.selected{background:#6076e8;color:#fff}.calendar-grid span.empty{background:transparent}.calendar-grid .weekday{height:auto;background:transparent;color:#adb1bf;font-size:10px;font-weight:700}.report-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.report-card{border-radius:14px;background:#f8f9fd;padding:16px}.report-card b{display:block;font-size:24px;margin-top:7px}.report-card span{font-size:11px;color:#9298a8}.report-bars{display:grid;gap:10px;margin-top:18px}.report-row{display:grid;grid-template-columns:75px 1fr 60px;align-items:center;gap:8px;font-size:11px}.report-track{height:8px;border-radius:99px;background:#eff1f7;overflow:hidden}.report-track i{display:block;height:100%;border-radius:99px;background:#7184e9}.report-actions{display:flex;justify-content:flex-end;margin-top:16px}@media(max-width:620px){.nav-view .view-panel{padding:14px}.calendar-grid span{height:44px}.report-cards{grid-template-columns:1fr 1fr}.report-row{grid-template-columns:62px 1fr 50px}}
   </style>
 </head>
 <body>
@@ -28,16 +29,17 @@
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><span>نَظّم</span></div>
     <nav class="nav">
-      <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>لوحة التحكم</span></div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>التقويم</span></div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>المهام</span></div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>المؤقت</span></div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>التقارير</span></div>
+      <button class="nav-item active" data-view="dashboard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>لوحة التحكم</span></button>
+      <button class="nav-item" data-view="calendar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>التقويم</span></button>
+      <button class="nav-item" data-view="tasks" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>المهام</span></button>
+      <button class="nav-item" data-view="timer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>المؤقت</span></button>
+      <button class="nav-item" data-view="reports" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg><span>التقارير</span></button>
     </nav>
     <div class="side-bottom"><div class="mini-card"><strong>تقدمك الأسبوعي</strong><p>7 ساعات و40 دقيقة من 10 ساعات</p><div class="progress-line"><i style="width:76%;background:#7b86e9"></i></div></div><div class="profile"><div class="avatar">ن</div><div><b>نورة أحمد</b><small>حساب شخصي</small></div></div></div>
   </aside>
   <main>
     <header class="topbar"><div class="welcome"><h1>صباح الخير، نورة 👋</h1><p>يوم الإثنين، 29 ديسمبر</p></div><div class="top-actions"><button class="icon-btn" aria-label="تنبيهات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button class="add-btn" id="openModal"><b>＋</b><span>مهمة جديدة</span></button></div></header>
+    <section class="nav-view active" id="view-dashboard" aria-label="لوحة التحكم">
     <div class="dashboard">
       <section class="left">
         <div class="cards">
@@ -65,6 +67,23 @@
         <section class="balance-card"><div class="balance-head"><div><span class="eyebrow">ملخص اليوم</span><h3>توازن وقتك</h3></div><div class="balance-head-actions"><span class="balance-date">اليوم · 29 ديسمبر</span><button class="share-stats" id="shareStats" title="تنزيل تقرير الوقت">تنزيل التقرير ↧</button></div></div><div class="balance-bar"><i class="work-segment" id="balanceFocus"></i><i class="personal-segment"></i><i class="rest-segment"></i></div><div class="balance-legend"><div><i class="legend-work"></i><span>تركيز</span><b id="balanceFocusLabel">3.5 س</b></div><div><i class="legend-personal"></i><span>شخصي</span><b>2 س</b></div><div><i class="legend-rest"></i><span>راحة</span><b>1.5 س</b></div></div><div class="goal-line"><span>هدفك اليومي</span><b><span id="goalHours">5</span> ساعات</b></div><div class="goal-progress"><i id="goalProgress"></i></div><div class="project-groups" aria-label="مجموعات المشاريع"><button class="project-chip active" data-project="all">الكل</button><button class="project-chip" data-project="work">العمل</button><button class="project-chip" data-project="study">الدراسة</button><button class="project-chip" data-project="personal">الشخصي</button></div><div class="balance-note"><span>✦</span><span id="balanceMessage">أحسنت! حافظت على توازن جيد بين العمل والراحة.</span></div></section>
       </aside>
     </div>
+    </section>
+
+    <section class="nav-view" id="view-calendar" aria-label="التقويم">
+      <div class="view-panel"><div class="view-title"><h2>تقويم ديسمبر</h2><span>29 ديسمبر 2026</span></div><div class="calendar-grid" id="calendarGrid" aria-label="تقويم الشهر"></div></div>
+    </section>
+
+    <section class="nav-view" id="view-tasks" aria-label="المهام">
+      <div class="view-panel"><div class="view-title"><h2>جميع المهام</h2><button class="add-btn" id="openModalFromTasks" type="button"><b>＋</b><span>مهمة جديدة</span></button></div><div class="task-list" id="allTasksList"></div></div>
+    </section>
+
+    <section class="nav-view" id="view-timer" aria-label="المؤقت">
+      <div class="view-panel"><div class="view-title"><h2>المؤقت المركز</h2></div><div id="timerViewContent"></div></div>
+    </section>
+
+    <section class="nav-view" id="view-reports" aria-label="التقارير والإحصاءات">
+      <div class="view-panel"><div class="view-title"><h2>الإحصاءات والتقارير</h2><span id="reportDate">اليوم</span></div><div class="report-cards"><div class="report-card"><span>مهام مكتملة</span><b id="reportDone">0</b></div><div class="report-card"><span>وقت التركيز</span><b id="reportFocus">0 س</b></div><div class="report-card"><span>جلسات التركيز</span><b id="reportSessions">0</b></div></div><div class="report-bars" id="reportBars"></div><div class="report-actions"><button class="share-stats" id="downloadReport" type="button">تنزيل CSV ↧</button></div></div>
+    </section>
   </main>
 </div>
 <div class="modal-backdrop" id="modal"><div class="modal"><h2>إضافة مهمة جديدة</h2><p class="modal-hint">قسّم أهدافك إلى خطوات صغيرة، واربطها بمشروعك.</p><div class="form-row"><label for="taskName">اسم المهمة</label><input id="taskName" placeholder="مثال: قراءة الفصل الثالث"></div><div class="settings-grid"><div class="form-row"><label for="taskTime">الوقت</label><input id="taskTime" type="time" value="09:00"></div><div class="form-row"><label for="taskCategory">مجموعة المشروع</label><select id="taskCategory"><option value="work">العمل</option><option value="study">الدراسة</option><option value="personal">الشخصي</option><option value="health">الصحة</option></select></div></div><div class="form-row"><label for="taskTags">علامات <small>(افصل بينها بفاصلة)</small></label><input id="taskTags" placeholder="مثال: مهم، مراجعة"></div><div class="form-actions"><button class="cancel" id="closeModal">إلغاء</button><button class="save" id="saveTask">إضافة المهمة</button></div></div></div>
@@ -86,6 +105,73 @@ let completed=storage.read(`nazm-sessions-${todayKey}`,0);
 let taskItems=storage.read('nazm-tasks',null);
 if(!Array.isArray(taskItems)) taskItems=$$('.task',taskList).map((node,index)=>({id:`task-${index}`,name:$('.task-name',node)?.textContent.trim()||'',time:$('.task-meta',node)?.textContent.split('—')[0].trim()||'09:00',category:$('.category',node)?.classList.contains('work')?'work':$('.category',node)?.classList.contains('health')?'health':$('.task-name',node)?.textContent.includes('قراءة')?'personal':'work',tags:[],done:node.classList.contains('done')}));
 let activeFilter='all',activeTaskId=null;
+
+function switchView(view){
+  const valid=['dashboard','calendar','tasks','timer','reports'];
+  if(!valid.includes(view)) view='dashboard';
+  $$('.nav-view').forEach(section=>section.classList.toggle('active',section.id===`view-${view}`));
+  $$('.nav-item').forEach(button=>{const active=button.dataset.view===view;button.classList.toggle('active',active);button.setAttribute('aria-current',active?'page':'false')});
+  if(view==='calendar')renderCalendar();
+  if(view==='tasks')renderAllTasks();
+  if(view==='timer')movePomodoroToView();
+  if(view==='dashboard')movePomodoroToDashboard();
+  if(view==='reports')renderReports();
+  history.replaceState(null,'',`#${view}`);
+}
+$$('.nav-item').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
+
+function renderCalendar(){
+  const grid=$('#calendarGrid');if(!grid)return;
+  const year=2026,month=11;
+  grid.replaceChildren();
+  ['س','م','ص','ر','خ','ج','ش'].forEach(name=>{const head=document.createElement('span');head.className='weekday';head.textContent=name;grid.append(head)});
+  const first=new Date(year,month,1).getDay();
+  const start=(first+1)%7;
+  for(let i=0;i<start;i++){const empty=document.createElement('span');empty.className='empty';grid.append(empty)}
+  const days=new Date(year,month+1,0).getDate();
+  for(let day=1;day<=days;day++){const cell=document.createElement('span');cell.textContent=day;if(day===29)cell.className='selected';grid.append(cell)}
+}
+
+function renderAllTasks(){
+  const host=$('#allTasksList');if(!host)return;
+  host.replaceChildren();
+  taskItems.forEach(task=>{
+    const row=document.createElement('div');row.className=`task${task.done?' done':''}`;
+    const check=document.createElement('button');check.className='check';check.textContent=task.done?'✓':'';check.setAttribute('aria-label',task.done?'إلغاء إكمال المهمة':'إكمال المهمة');
+    check.onclick=()=>{task.done=!task.done;saveTasks();renderTasks();renderAllTasks();renderReports()};
+    const details=document.createElement('div');const name=document.createElement('div');name.className='task-name';name.textContent=task.name;const meta=document.createElement('div');meta.className='task-meta';meta.textContent=`${task.time} — ${task.duration||'30 دقيقة'}`;details.append(name,meta);
+    const category=document.createElement('span');category.className=`category ${task.category}`;category.textContent=categoryLabel(task.category);
+    row.append(check,details,category);host.append(row);
+  });
+}
+
+function movePomodoroToView(){
+  const card=$('.pomodoro-card');const host=$('#timerViewContent');if(card&&host&&!host.contains(card))host.append(card);
+}
+
+function movePomodoroToDashboard(){
+  const card=$('.pomodoro-card');const right=$('.right');if(card&&right&&!right.querySelector('.pomodoro-card'))right.prepend(card);
+}
+
+function renderReports(){
+  const done=taskItems.filter(task=>task.done).length;
+  $('#reportDone').textContent=`${done} / ${taskItems.length}`;
+  $('#reportFocus').textContent=`${(focusSeconds/3600).toFixed(1)} س`;
+  $('#reportSessions').textContent=completed;
+  const bars=$('#reportBars');if(!bars)return;bars.replaceChildren();
+  Object.entries(categoryNames).forEach(([key,label])=>{
+    const count=taskItems.filter(task=>task.category===key).length;
+    const minutes=Math.round(taskItems.filter(task=>task.category===key).reduce((sum,task)=>sum+(trackedByTask[task.id]||0),0)/60);
+    const pct=Math.min(100,taskItems.length?count/taskItems.length*100:0);
+    const row=document.createElement('div');row.className='report-row';row.innerHTML=`<span>${escapeText(label)}</span><div class="report-track"><i style="width:${pct}%"></i></div><b>${minutes} د</b>`;bars.append(row);
+  });
+}
+
+$('#openModalFromTasks')?.addEventListener('click',()=>{$('#openModal').click()});
+
+window.addEventListener('hashchange',()=>switchView(location.hash.slice(1)));
+const initialView=location.hash.slice(1)||'dashboard';
+switchView(initialView);
 function saveTasks(){storage.write('nazm-tasks',taskItems)}
 function renderTasks(){
  taskList.replaceChildren();
@@ -127,7 +213,9 @@ function closeSettings(){settingsModal.classList.remove('open')}
 function openSettings(){pause();$('#focusDuration').value=settings.focus;$('#breakDuration').value=settings.shortBreak;$('#longBreakDuration').value=settings.longBreak;$('#cycleCount').value=settings.cycles;$('#timerStyle').value=settings.style;$('#dailyGoal').value=settings.goal;settingsModal.classList.add('open')}
 $('#openSettings').onclick=openSettings;$('#closeSettings').onclick=closeSettings;settingsModal.addEventListener('click',event=>{if(event.target===settingsModal)closeSettings()});
 $('#saveSettings').onclick=()=>{const readNumber=(id,min,max,fallback)=>Math.max(min,Math.min(max,Number($(id).value)||fallback));settings={focus:readNumber('#focusDuration',1,180,25),shortBreak:readNumber('#breakDuration',1,60,5),longBreak:readNumber('#longBreakDuration',1,90,15),cycles:readNumber('#cycleCount',2,8,4),style:$('#timerStyle').value==='up'?'up':'down',goal:readNumber('#dailyGoal',1,16,5)};storage.write('nazm-settings',settings);elapsed=0;draw();updateSession();renderStats();closeSettings()};
-$('#shareStats').onclick=()=>{const rows=[['المجموعة','المهام','وقت التركيز (دقيقة)'],...Object.keys(categoryNames).map(category=>[categoryNames[category],taskItems.filter(task=>task.category===category).length,Math.round(taskItems.filter(task=>task.category===category).reduce((sum,task)=>sum+(trackedByTask[task.id]||0),0)/60)])];const csv='\uFEFF'+rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(',')).join('\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download=`تقرير-نظم-${todayKey}.csv`;link.click();URL.revokeObjectURL(link.href)};
+function downloadReport(){const rows=[['المجموعة','المهام','وقت التركيز (دقيقة)'],...Object.keys(categoryNames).map(category=>[categoryNames[category],taskItems.filter(task=>task.category===category).length,Math.round(taskItems.filter(task=>task.category===category).reduce((sum,task)=>sum+(trackedByTask[task.id]||0),0)/60)])];const csv='\uFEFF'+rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(',')).join('\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download=`تقرير-نظم-${todayKey}.csv`;link.click();URL.revokeObjectURL(link.href)}
+$('#shareStats').onclick=downloadReport;
+$('#downloadReport').onclick=downloadReport;
 renderTasks();renderStats();updateSession();draw();
 </script>
 </body>
